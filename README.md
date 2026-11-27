@@ -10,17 +10,33 @@ Website for **Style Heaven**, a satin accessories brand from Trichy, Tamil Nadu:
 
 There is no payment gateway. Customers add products to the cart, fill in their delivery details and tap **Send order on WhatsApp**. The full order (items, colours, quantities, subtotal and address) opens as a WhatsApp message to +91 80562 21231. Payment and delivery are confirmed in the chat.
 
+## Products and prices
+
+| Product | Sizes and prices |
+|---|---|
+| Satin Scrunchie | S ₹20, M ₹30, L ₹50, XL ₹70 |
+| Satin Eye Mask | Small ₹79, Large ₹99 |
+| Satin Pillow Cover | Full 25″×18″ ₹119, Queen 30″×20″ ₹129, King 35″×20″ ₹149 |
+| Satin Bow Clip | Small ₹40, Large ₹60 |
+| Satin Sleep Set (Set of 3) | Scrunchie + eye mask + pillow cover ₹229 |
+| Scrunchie & Eye Mask (Set of 2) | ₹119 |
+| Custom Gift Box | Price on request, planned on WhatsApp |
+
+Every product comes in 8 shades: Pista Green, Cherry Blossom, Lilac, Lemon, Sky Blue, Emerald, Classic Black and Ivory.
+
 ## Editing the site
 
-Everything lives in `index.html`. Near the top of the `<script>` block:
+Everything lives in `index.html`, with product photos in `img/` (named `product-colour.webp`). Near the top of the `<script>` block:
 
 - `WA`: the WhatsApp number orders go to
-- `COLORS`: colour names and swatch colours
+- `COLORS`: shade names and swatch colours
 - `CATS`: shop categories
-- `PRODUCTS`: product names, prices, descriptions and which photos they use
-- `REVIEWS`: add real customer reviews here, e.g. `{text: "Love it!", name: "Priya S."}`
+- `PRODUCTS`: names, sizes, prices and descriptions
+- `REVIEWS`: add real customer reviews here, e.g. `{text: "So soft!", name: "Priya, Chennai"}`
 
-Policy text (shipping, returns, privacy, terms) and the FAQ are in the `POLICY` and `FAQ` objects in the same script.
+The FAQ and the shipping, return, privacy and terms text are in the `FAQ` and `POLICY` objects in the same script.
+
+Colours: Ivory `#FBF8F2` (60%), Sage Mist `#DDE6D7` (25%), Deep Olive `#3F4A3B` (10%), Blush `#EBC4C0` (5%).
 
 ## Contact
 
