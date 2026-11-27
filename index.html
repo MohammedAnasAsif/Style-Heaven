@@ -91,7 +91,15 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .shades{margin-top:38px}
 .shades p{font-size:15px;color:var(--olive-2)}
 .shades p b{color:var(--olive);font-weight:600}
-.shade-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ranges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.range{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:14.5px}
+.range:hover{border-color:var(--olive-2)}
+.range[aria-pressed="true"]{border-color:var(--olive);background:var(--sage);font-weight:600}
+.mini{display:flex}
+.mini i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1.5px var(--white)}
+.mini i+i{margin-left:-5px}
+.shades .l{display:block;font-size:15px;margin-bottom:10px;color:var(--olive-2)}
+.shades .l em{font-style:normal;font-weight:600;color:var(--olive)}
 .shade{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
 .shade i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .shade:hover{transform:translateY(-2px)}
@@ -126,7 +134,8 @@ section.blk{padding-block:64px}
 .clist .ic{width:18px;height:18px}
 @media (max-width:960px){.coll{grid-template-columns:1fr 1fr}.coll .intro{grid-column:1 / -1}}
 @media (max-width:620px){.coll{grid-template-columns:1fr}.coll .pic{aspect-ratio:16/10}}
-@media (max-width:420px){.shade-row{gap:4px}.shade{width:38px;height:38px}.shade i{width:28px;height:28px}}
+@media (max-width:440px){.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.range{justify-content:center;padding:0 6px;font-size:13.5px}.range .mini{display:none}.opt .swatches{gap:3px}.swatches .shade{width:38px;height:38px}.swatches .shade i{width:28px;height:28px}}
+@media (max-width:380px){.swatches .shade{width:36px;height:36px}.swatches .shade i{width:27px;height:27px}}
 
 /* product cards */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
@@ -139,8 +148,10 @@ section.blk{padding-block:64px}
 .card .name{margin-top:12px;font:600 21px/1.2 var(--f-head)}
 .card .meta{font-size:14px;color:var(--olive-2)}
 .card .price{font-weight:600}
-.dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
-.dots i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.dots{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.dots span{display:flex}
+.dots i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ivory)}
+.dots i+i{margin-left:-4px}
 .heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75)}
 .heart .ic{width:20px;height:20px}
 .heart[aria-pressed="true"] .ic{fill:var(--blush);stroke:#C98D88}
@@ -425,15 +436,20 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   /* ===== Store settings: edit names, prices, sizes and colours here ===== */
   var WA = '918056221231';
   var COLORS = {
-    'sage':        {name:'Pista Green',   hex:'#DDE6B9'},
-    'baby-pink':   {name:'Cherry Blossom',hex:'#F3C8D2'},
-    'lavender':    {name:'Lilac',         hex:'#D9D4EB'},
-    'butter':      {name:'Lemon',         hex:'#F6DEA0'},
-    'baby-blue':   {name:'Sky Blue',      hex:'#C7D9EF'},
-    'bottle-green':{name:'Emerald',       hex:'#176043'},
-    'black':       {name:'Classic Black', hex:'#242424'},
-    'ivory':       {name:'Ivory',         hex:'#F4F0E5'}
+    'ivory':{name:'Ivory',hex:'#F4F0E5'}, 'beige':{name:'Beige',hex:'#D7C2A5'}, 'taupe':{name:'Taupe',hex:'#B59B84'},
+    'chocolate':{name:'Chocolate Brown',hex:'#6D4A37'}, 'black':{name:'Black',hex:'#242424'}, 'grey':{name:'Grey',hex:'#BFC0C2'},
+    'baby-pink':{name:'Baby Pink',hex:'#F3C8D2'}, 'dusty-rose':{name:'Dusty Rose',hex:'#E9B5B9'}, 'baby-blue':{name:'Baby Blue',hex:'#C7D9EF'},
+    'mint':{name:'Mint Green',hex:'#C8DCD0'}, 'lavender':{name:'Lavender',hex:'#D9D4EB'}, 'butter':{name:'Butter Yellow',hex:'#F6DEA0'},
+    'peach':{name:'Peach',hex:'#F4D1B5'}, 'sage':{name:'Sage Green',hex:'#DDE6B9'},
+    'wine':{name:'Wine',hex:'#80011F'}, 'navy':{name:'Navy Blue',hex:'#172B50'}, 'bottle-green':{name:'Bottle Green',hex:'#176043'},
+    'purple':{name:'Purple',hex:'#69347C'}, 'red':{name:'Red',hex:'#B52B38'}, 'hot-pink':{name:'Hot Pink',hex:'#B55A79'}
   };
+  /* Colour ranges: customers pick a range first, then a shade inside it */
+  var GROUPS = [
+    {id:'neutral', name:'Neutral',     cols:['ivory','beige','taupe','chocolate','black','grey']},
+    {id:'pastel',  name:'Pastel',      cols:['baby-pink','dusty-rose','baby-blue','mint','lavender','butter','peach','sage']},
+    {id:'dark',    name:'Dark & Rich', cols:['wine','navy','bottle-green','purple','red','hot-pink']}
+  ];
   var ALL = Object.keys(COLORS);
   var CATS = [
     {id:'scrunchies',   name:'Scrunchies'},
@@ -485,6 +501,15 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function ic(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'}
   function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
   function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return null}
+  function grp(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i]}
+  function groupOf(c){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].cols.indexOf(c)>-1)return GROUPS[i];return GROUPS[1]}
+  function sw(k,act){return '<button class="shade" type="button" data-act="'+act+'" data-c="'+k+'" aria-label="'+COLORS[k].name+'" title="'+COLORS[k].name+'"><i style="background:'+COLORS[k].hex+'"></i></button>'}
+  function picker(c,actR,actC,label){
+    var g=groupOf(c);
+    return '<span class="l">'+label+': <em class="cname">'+COLORS[c].name+'</em></span>'+
+      '<div class="ranges" role="group" aria-label="Colour range">'+GROUPS.map(function(x){return '<button class="range" type="button" data-act="'+actR+'" data-g="'+x.id+'" aria-pressed="'+(x.id===g.id)+'"><span class="mini" aria-hidden="true">'+x.cols.slice(0,4).map(function(k){return '<i style="background:'+COLORS[k].hex+'"></i>'}).join('')+'</span>'+x.name+'</button>'}).join('')+'</div>'+
+      '<div class="swatches" role="group" aria-label="'+g.name+' shades">'+g.cols.map(function(k){return sw(k,actC).replace('type="button"','type="button" aria-pressed="'+(k===c)+'"')}).join('')+'</div>';
+  }
   function img(p,c){return p.photo||('img/'+p.img+'-'+c+'.webp')}
   function minPrice(p){return p.custom?null:Math.min.apply(null,p.sizes.map(function(s){return s.price}))}
   function catMin(id){var v=PRODUCTS.filter(function(p){return p.cats.indexOf(id)>-1&&!p.custom}).map(minPrice);return v.length?Math.min.apply(null,v):null}
@@ -502,20 +527,20 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   /* ===== blocks ===== */
   function card(p){
     var c=colorOf(p), on=wish.indexOf(p.id)>-1, mp=minPrice(p);
-    var meta=p.custom?'Made to order':(p.sizes.length>1?p.sizes.length+' sizes':p.sizes[0].k);
+    var meta=p.custom?'Made to order':(p.sizes.length>1?p.sizes.length+' sizes, ':p.sizes[0].k+', ')+ALL.length+' shades';
     return '<article class="card"><a class="pic" href="#p-'+p.id+'"><img src="'+img(p,c)+'" alt="'+esc((p.custom?'':COLORS[c].name+' ')+p.name)+'" loading="lazy" width="640" height="512"></a>'+
       '<button class="heart" type="button" data-act="wish" data-id="'+p.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(p.name)+'">'+ic('heart')+'</button>'+
       '<a class="name" href="#p-'+p.id+'">'+esc(p.name)+'</a>'+
       '<div class="meta">'+meta+'</div>'+
       '<div class="price num">'+(p.custom?'Price on request':(p.sizes.length>1?'From ':'')+money(mp))+'</div>'+
-      (p.custom?'':'<div class="dots" aria-label="'+ALL.length+' colours">'+ALL.map(function(k){return '<i style="background:'+COLORS[k].hex+'" title="'+COLORS[k].name+'"></i>'}).join('')+'</div>')+
+      (p.custom?'':'<div class="dots" aria-hidden="true">'+GROUPS.map(function(g){return '<span>'+g.cols.slice(0,3).map(function(k){return '<i style="background:'+COLORS[k].hex+'"></i>'}).join('')+'</span>'}).join('')+'</div>')+
       '</article>';
   }
   function feats(){
     return '<section class="blk"><div class="wrap"><div class="head"><h2>Why Style Heaven</h2></div><div class="feats">'+
       [['feather','Soft satin','Smooth on your hair and skin, every single day.'],
        ['hearto','Gentle on hair','Less pulling, fewer tangles, no ponytail dents.'],
-       ['palette','Eight shades','From Pista Green to Classic Black, pick your colour.'],
+       ['palette','20 shades','Neutral, Pastel and Dark &amp; Rich ranges to choose from.'],
        ['gift','Gift ready','Sets and custom boxes for every occasion.']].map(function(f){
         return '<div class="feat"><span class="c">'+ic(f[0])+'</span><b>'+f[1]+'</b><span>'+f[2]+'</span></div>'}).join('')+'</div></div></section>';
   }
@@ -542,9 +567,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<h1>Style Heaven</h1>'+
       '<p class="lead">Soft satin scrunchies, eye masks, pillow covers and bow clips, made to be gentle on your hair.</p>'+
       '<div class="cta"><a class="btn solid" href="#shop">Shop now</a><a class="btn line" href="#c-gifting-sets">Find a gift</a></div>'+
-      '<div class="shades"><p>Pick your shade: <b id="heroName">'+COLORS[h].name+'</b></p><div class="shade-row" role="group" aria-label="Shade">'+
-        ALL.map(function(k){return '<button class="shade" type="button" data-act="hero" data-c="'+k+'" aria-pressed="'+(k===h)+'" aria-label="'+COLORS[k].name+'" title="'+COLORS[k].name+'"><i style="background:'+COLORS[k].hex+'"></i></button>'}).join('')+
-      '</div></div></div>'+
+      '<div class="shades opt" id="heroShades">'+picker(h,'hrange','hero','Pick your shade')+'</div></div>'+
       '<div class="arch"><div class="frame"><img id="heroImg" src="img/scr-'+h+'.webp" alt="'+COLORS[h].name+' satin scrunchie" width="640" height="512"></div>'+
       '<a class="tag" href="#p-satin-scrunchie"><b>Satin Scrunchie</b>from <span class="num">₹20</span></a></div>'+
       '</div></section>'+
@@ -557,7 +580,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
 
       '<section class="blk" style="padding-top:16px"><div class="wrap"><div class="head"><h2>Bestsellers</h2><a href="#shop">Shop all</a></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'+
 
-      '<section class="band"><div class="wrap"><div class="pic"><img src="img/sleep-banner.webp" alt="Pista Green satin pillow cover, eye mask and scrunchie" loading="lazy" width="1100" height="620"></div>'+
+      '<section class="band"><div class="wrap"><div class="pic"><img src="img/sleep-banner.webp" alt="Sage Green satin pillow cover, eye mask and scrunchie" loading="lazy" width="1100" height="620"></div>'+
         '<div><h2 class="h2">Sleep sets</h2><p class="lead">Matching satin pieces in one shade, for softer nights or an easy gift.</p>'+
         '<div class="sets">'+
           '<a class="set" href="#p-sleep-set-of-3"><b>Set of 3</b><span>Scrunchie, eye mask and pillow cover</span><span class="pr num">'+money(229)+'</span></a>'+
@@ -570,7 +593,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function viewShop(cid){
     var c=cid?cat(cid):null, list=PRODUCTS.filter(function(p){return !c||p.cats.indexOf(c.id)>-1});
     var sub={scrunchies:'Four sizes, from small to extra large.','eye-masks':'Small and large, in every shade.','pillow-covers':'Full, Queen and King sizes.','bow-clips':'Small and large satin bows.','sleep-sets':'Matching pieces in one shade.','gifting-sets':'Ready sets, or a custom box made for your occasion.'};
-    return '<div class="wrap"><div class="pagehead"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span>'+(c?'<a href="#shop">Shop</a><span>/</span>'+c.name:'Shop')+'</nav><h1>'+(c?c.name:'Shop all')+'</h1><p>'+(c?sub[c.id]:'Every piece comes in eight shades. Pick a size and colour on the product page.')+'</p></div>'+
+    return '<div class="wrap"><div class="pagehead"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span>'+(c?'<a href="#shop">Shop</a><span>/</span>'+c.name:'Shop')+'</nav><h1>'+(c?c.name:'Shop all')+'</h1><p>'+(c?sub[c.id]:'Every piece comes in 20 shades across Neutral, Pastel and Dark &amp; Rich. Pick a size and colour on the product page.')+'</p></div>'+
       '<nav class="chips" aria-label="Categories"><a class="chip" href="#shop"'+(c?'':' aria-current="page"')+'>All</a>'+CATS.map(function(x){return '<a class="chip" href="#c-'+x.id+'"'+(c&&c.id===x.id?' aria-current="page"':'')+'>'+x.name+'</a>'}).join('')+'</nav>'+
       '<div class="grid">'+list.map(card).join('')+'</div></div>';
   }
@@ -580,7 +603,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
     var strip=p.custom?'':'<div class="strip" id="strip">'+stripHtml(p,c)+'</div>';
     var opts=p.custom?'':
       (p.sizes.length>1?'<div class="opt"><span class="l" id="sizeL">Size: <em id="sizeName">'+sizeLabel(p,s)+'</em></span><div class="sizeopts" role="group" aria-labelledby="sizeL">'+p.sizes.map(function(x){return '<button class="so" type="button" data-act="size" data-s="'+x.k+'" aria-pressed="'+(x.k===s.k)+'"><b>'+x.k+'</b><small class="num">'+(x.dim?x.dim:money(x.price))+'</small></button>'}).join('')+'</div></div>':'')+
-      '<div class="opt"><span class="l" id="colL">Colour: <em id="colName">'+COLORS[c].name+'</em></span><div class="swatches" role="group" aria-labelledby="colL">'+ALL.map(function(k){return '<button class="shade" type="button" data-act="color" data-c="'+k+'" aria-pressed="'+(k===c)+'" aria-label="'+COLORS[k].name+'" title="'+COLORS[k].name+'"><i style="background:'+COLORS[k].hex+'"></i></button>'}).join('')+'</div></div>'+
+      '<div class="opt" id="colOpt">'+picker(c,'range','color','Colour')+'</div>'+
       '<div class="opt"><span class="l" id="qtyL">Quantity</span><div class="qty" role="group" aria-labelledby="qtyL"><button type="button" data-act="q" data-d="-1" aria-label="Decrease quantity">'+ic('minus')+'</button><output id="qty" class="num">'+state.qty+'</output><button type="button" data-act="q" data-d="1" aria-label="Increase quantity">'+ic('plus')+'</button></div></div>';
     var buy=p.custom?'<div class="buy"><a class="btn wa" href="'+wa('Hi Style Heaven! I would like a custom gift box.\nOccasion: \nColours: \nBudget: \nQuantity: ')+'" target="_blank" rel="noopener">'+ic('wa')+' Plan my gift on WhatsApp</a></div><p class="note">We reply with ideas and a price for your box. Nothing is charged until you confirm.</p>':
       '<div class="buy"><button class="btn solid" type="button" data-act="add" data-id="'+p.id+'">'+ic('bag')+' Add to cart</button><a class="btn line" id="buyWa" href="'+buyLink(p)+'" target="_blank" rel="noopener">'+ic('wa')+' Buy on WhatsApp</a></div><p class="note">Delivery charges and the final total are confirmed with you on WhatsApp before you pay.</p>';
@@ -595,7 +618,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<section class="blk"><div class="head"><h2>You may also like</h2></div><div class="grid">'+also.map(card).join('')+'</div></section></div>';
   }
   function stripHtml(p,c){
-    var others=[c].concat(ALL.filter(function(k){return k!==c})).slice(0,4);
+    var gc=groupOf(c).cols,others=[c].concat(gc.filter(function(k){return k!==c})).slice(0,4);
     return others.map(function(k,i){return '<button type="button" data-act="color" data-c="'+k+'" aria-pressed="'+(i===0)+'" aria-label="See in '+COLORS[k].name+'"><img src="'+img(p,k)+'" alt="" loading="lazy"></button>'}).join('');
   }
   function tabBody(p){
@@ -656,9 +679,10 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function refreshProduct(p){
     var c=colorOf(p),s=sizeOf(p);
     $('#mainImg').src=img(p,c); $('#mainImg').alt=COLORS[c].name+' '+p.name;
-    $('#colName').textContent=COLORS[c].name;
     if($('#sizeName'))$('#sizeName').textContent=sizeLabel(p,s);
-    $$('.swatches .shade').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});
+    var fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#colOpt')?(fa.dataset.g?'[data-g="'+fa.dataset.g+'"]':'[data-c="'+c+'"]'):null;
+    $('#colOpt').innerHTML=picker(c,'range','color','Colour');
+    if(fk){var nf=$('#colOpt '+fk);if(nf)nf.focus()}
     $$('.so').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s.k)});
     if($('#strip'))$('#strip').innerHTML=stripHtml(p,c);
     $('#qty').textContent=state.qty;
@@ -728,14 +752,17 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-act]');if(!a)return;
     var act=a.dataset.act,p;
-    if(act==='hero'){
-      var c=a.dataset.c;if(c===state.hero)return;state.hero=c;
-      $$('.shade-row .shade').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});
-      $('#heroName').textContent=COLORS[c].name;
+    if(act==='hero'||act==='hrange'){
+      var c=act==='hero'?a.dataset.c:(a.dataset.g==='pastel'?'sage':grp(a.dataset.g).cols[0]);
+      if(act==='hrange'&&groupOf(state.hero).id===a.dataset.g)return;
+      if(c===state.hero)return;state.hero=c;state.color['satin-scrunchie']=c;
+      var kf=act==='hero'?'[data-c="'+c+'"]':'[data-g="'+a.dataset.g+'"]';
+      $('#heroShades').innerHTML=picker(c,'hrange','hero','Pick your shade');
+      var nf=$('#heroShades '+kf);if(nf)nf.focus();
       var im=$('#heroImg'),nx=new Image();nx.src='img/scr-'+c+'.webp';
       im.classList.add('out');setTimeout(function(){im.src=nx.src;im.alt=COLORS[c].name+' satin scrunchie';im.classList.remove('out')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
-      state.color['satin-scrunchie']=c;
     }
+    else if(act==='range'){p=current();var g=grp(a.dataset.g);if(groupOf(colorOf(p)).id===g.id)return;state.color[p.id]=g.id==='pastel'?'sage':g.cols[0];refreshProduct(p)}
     else if(act==='wish'){var id=a.dataset.id,i=wish.indexOf(id);if(i>-1)wish.splice(i,1);else wish.push(id);store('sh2-wish',wish);a.setAttribute('aria-pressed',i<0);toast(i<0?'Saved to your wishlist':'Removed from your wishlist')}
     else if(act==='color'){p=current();state.color[p.id]=a.dataset.c;refreshProduct(p)}
     else if(act==='size'){p=current();state.size[p.id]=a.dataset.s;refreshProduct(p)}

@@ -22,7 +22,11 @@ There is no payment gateway. Customers add products to the cart, fill in their d
 | Scrunchie & Eye Mask (Set of 2) | ₹119 |
 | Custom Gift Box | Price on request, planned on WhatsApp |
 
-Every product comes in 8 shades: Pista Green, Cherry Blossom, Lilac, Lemon, Sky Blue, Emerald, Classic Black and Ivory.
+Every product comes in 20 shades, grouped into three colour ranges. Customers pick a range first, then a shade:
+
+- **Neutral:** Ivory, Beige, Taupe, Chocolate Brown, Black, Grey
+- **Pastel:** Baby Pink, Dusty Rose, Baby Blue, Mint Green, Lavender, Butter Yellow, Peach, Sage Green
+- **Dark & Rich:** Wine, Navy Blue, Bottle Green, Purple, Red, Hot Pink
 
 ## Editing the site
 
@@ -30,6 +34,7 @@ Everything lives in `index.html`, with product photos in `img/` (named `product-
 
 - `WA`: the WhatsApp number orders go to
 - `COLORS`: shade names and swatch colours
+- `GROUPS`: which shades belong to Neutral, Pastel and Dark & Rich
 - `CATS`: shop categories
 - `PRODUCTS`: names, sizes, prices and descriptions
 - `REVIEWS`: add real customer reviews here, e.g. `{text: "So soft!", name: "Priya, Chennai"}`
