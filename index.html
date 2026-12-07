@@ -563,11 +563,12 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   }
 
   /* looping banner of every product; the second copy makes the loop seamless */
+  var BANNER_SHADE={'satin-scrunchie':'dusty-rose','satin-eye-mask':'lavender','satin-pillow-cover':'baby-blue','satin-bow-clip':'wine','sleep-set-of-3':'mint','scrunchie-eye-mask-set':'butter'};
   function bannerHtml(){
     function tiles(clone){
       return '<div class="mset"'+(clone?' aria-hidden="true"':'')+'>'+PRODUCTS.map(function(p){
         var mp=minPrice(p);
-        return '<a class="bt" href="#p-'+p.id+'"'+(clone?' tabindex="-1"':'')+'><span class="pic"><img src="'+img(p,'sage')+'" alt="'+(clone?'':esc(p.name))+'" width="500" height="500"'+(clone?' loading="lazy"':'')+'></span>'+
+        return '<a class="bt" href="#p-'+p.id+'"'+(clone?' tabindex="-1"':'')+'><span class="pic"><img src="'+img(p,BANNER_SHADE[p.id]||'sage')+'" alt="'+(clone?'':esc((BANNER_SHADE[p.id]&&COLORS[BANNER_SHADE[p.id]]?COLORS[BANNER_SHADE[p.id]].name+' ':'')+p.name))+'" width="500" height="500"'+(clone?' loading="lazy"':'')+'></span>'+
           '<b>'+esc(p.name.replace(/ \(.*\)/,''))+'</b><span class="num">'+(p.custom?'Made to order':(p.sizes.length>1?'From ':p.sizes[0].k+' · ')+money(mp))+'</span></a>';
       }).join('')+'</div>';
     }
