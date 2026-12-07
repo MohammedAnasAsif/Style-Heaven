@@ -115,7 +115,6 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .arow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:14.5px}
 .adots{display:flex;flex-wrap:wrap;gap:5px}
 .adots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-.pnote{margin-top:10px;font-size:13.5px;color:var(--olive-2)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:32px 48px}.arch{width:min(92%,440px)}}
 
 /* section heads */
@@ -515,7 +514,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<div class="ranges" role="group" aria-label="Colour range">'+GROUPS.map(function(x){return '<button class="range" type="button" data-act="'+actR+'" data-g="'+x.id+'" aria-pressed="'+(x.id===g.id)+'"><span class="mini" aria-hidden="true">'+x.cols.slice(0,4).map(function(k){return '<i style="background:'+COLORS[k].hex+'"></i>'}).join('')+'</span>'+x.name+'</button>'}).join('')+'</div>'+
       '<div class="swatches" role="group" aria-label="'+g.name+' shades">'+g.cols.map(function(k){return sw(k,actC).replace('type="button"','type="button" aria-pressed="'+(k===c)+'"')}).join('')+'</div>';
   }
-  function img(p,c){return p.photo||('img/'+p.img+'.webp')}
+  function img(p,c){return p.photo||('img/'+p.img+'-'+c+'.webp')}
   function minPrice(p){return p.custom?null:Math.min.apply(null,p.sizes.map(function(s){return s.price}))}
   function catMin(id){var v=PRODUCTS.filter(function(p){return p.cats.indexOf(id)>-1&&!p.custom}).map(minPrice);return v.length?Math.min.apply(null,v):null}
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -585,7 +584,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
 
       '<section class="blk" style="padding-top:16px"><div class="wrap"><div class="head"><h2>Bestsellers</h2><a href="#shop">Shop all</a></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'+
 
-      '<section class="band"><div class="wrap"><div class="pic"><img src="img/set3.webp" alt="Satin pillow cover, eye mask and scrunchie" loading="lazy" width="640" height="512"></div>'+
+      '<section class="band"><div class="wrap"><div class="pic"><img src="img/set3-sage.webp" alt="Sage Green satin pillow cover, eye mask and scrunchie" loading="lazy" width="880" height="880"></div>'+
         '<div><h2 class="h2">Sleep sets</h2><p class="lead">Matching satin pieces in one shade, for softer nights or an easy gift.</p>'+
         '<div class="sets">'+
           '<a class="set" href="#p-sleep-set-of-3"><b>Set of 3</b><span>Scrunchie, eye mask and pillow cover</span><span class="pr num">'+money(229)+'</span></a>'+
@@ -605,7 +604,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function viewProduct(p){
     var c=colorOf(p), s=p.custom?null:sizeOf(p), cg=cat(p.cats[0]);
     var also=PRODUCTS.filter(function(x){return x.id!==p.id&&!x.custom}).slice(0,4);
-    var strip=p.custom?'':'<p class="pnote">Photo shows one of our shades. Your order comes in the shade you choose.</p>';
+    var strip=p.custom?'':'<div class="strip" id="strip">'+stripHtml(p,c)+'</div>';
     var opts=p.custom?'':
       (p.sizes.length>1?'<div class="opt"><span class="l" id="sizeL">Size: <em id="sizeName">'+sizeLabel(p,s)+'</em></span><div class="sizeopts" role="group" aria-labelledby="sizeL">'+p.sizes.map(function(x){return '<button class="so" type="button" data-act="size" data-s="'+x.k+'" aria-pressed="'+(x.k===s.k)+'"><b>'+x.k+'</b><small class="num">'+(x.dim?x.dim:money(x.price))+'</small></button>'}).join('')+'</div></div>':'')+
       '<div class="opt" id="colOpt">'+picker(c,'range','color','Colour')+'</div>'+
@@ -614,7 +613,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<div class="buy"><button class="btn solid" type="button" data-act="add" data-id="'+p.id+'">'+ic('bag')+' Add to cart</button><a class="btn line" id="buyWa" href="'+buyLink(p)+'" target="_blank" rel="noopener">'+ic('wa')+' Buy on WhatsApp</a></div><p class="note">Delivery charges and the final total are confirmed with you on WhatsApp before you pay.</p>';
     var tabs=[['desc','Description']].concat(p.guide?[['size','Size guide']]:[]).concat([['care','Care'],['ship','Delivery']]);
     if(!tabs.some(function(t){return t[0]===state.tab}))state.tab='desc';
-    return '<div class="wrap"><div class="pp"><div class="gal"><div class="main"><img id="mainImg" src="'+img(p,c)+'" alt="'+esc(p.name)+'" width="640" height="512"></div>'+strip+'</div>'+
+    return '<div class="wrap"><div class="pp"><div class="gal"><div class="main"><img id="mainImg" src="'+img(p,c)+'" alt="'+esc((p.custom?'':COLORS[c].name+' ')+p.name)+'" width="640" height="512"></div>'+strip+'</div>'+
       '<div class="info"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#shop">Shop</a><span>/</span><a href="#c-'+cg.id+'">'+cg.name+'</a></nav>'+
       '<h1>'+esc(p.name)+'</h1><div class="price num" id="price">'+(p.custom?'Price on request':money(s.price*state.qty))+(p.custom||state.qty===1?'':'<small>'+money(s.price)+' each</small>')+'</div>'+
       '<p class="lead">'+esc(p.lead)+'</p>'+opts+buy+'</div></div>'+
@@ -683,6 +682,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function current(){var h=location.hash.slice(1);return h.indexOf('p-')===0?prod(h.slice(2)):null}
   function refreshProduct(p){
     var c=colorOf(p),s=sizeOf(p);
+    if(!p.custom){$('#mainImg').src=img(p,c);$('#mainImg').alt=COLORS[c].name+' '+p.name}
     if($('#sizeName'))$('#sizeName').textContent=sizeLabel(p,s);
     var fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#colOpt')?(fa.dataset.g?'[data-g="'+fa.dataset.g+'"]':'[data-c="'+c+'"]'):null;
     $('#colOpt').innerHTML=picker(c,'range','color','Colour');
