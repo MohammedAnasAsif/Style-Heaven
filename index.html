@@ -105,11 +105,17 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .shade:hover{transform:translateY(-2px)}
 .shade[aria-pressed="true"]{box-shadow:0 0 0 1.5px var(--olive)}
 .arch{position:relative;justify-self:center;width:min(100%,540px)}
-.arch .frame{position:relative;aspect-ratio:760/711}
+.arch .frame{position:relative;aspect-ratio:760/712}
 .arch .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(63,74,59,.14));transition:opacity .45s ease}
 .arch .frame img.out{opacity:0}
 .arch .tag{position:absolute;left:0;bottom:2%;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.35}
 .arch .tag b{display:block;font:600 22px/1 var(--f-head)}
+.avail{margin-top:36px;display:grid;gap:8px;max-width:420px}
+.avail p{font-size:15px;color:var(--olive-2);margin-bottom:4px}
+.arow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:14.5px}
+.adots{display:flex;flex-wrap:wrap;gap:5px}
+.adots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.pnote{margin-top:10px;font-size:13.5px;color:var(--olive-2)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:32px 48px}.arch{width:min(92%,440px)}}
 
 /* section heads */
@@ -509,7 +515,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<div class="ranges" role="group" aria-label="Colour range">'+GROUPS.map(function(x){return '<button class="range" type="button" data-act="'+actR+'" data-g="'+x.id+'" aria-pressed="'+(x.id===g.id)+'"><span class="mini" aria-hidden="true">'+x.cols.slice(0,4).map(function(k){return '<i style="background:'+COLORS[k].hex+'"></i>'}).join('')+'</span>'+x.name+'</button>'}).join('')+'</div>'+
       '<div class="swatches" role="group" aria-label="'+g.name+' shades">'+g.cols.map(function(k){return sw(k,actC).replace('type="button"','type="button" aria-pressed="'+(k===c)+'"')}).join('')+'</div>';
   }
-  function img(p,c){return p.photo||('img/'+p.img+'-'+c+'.webp')}
+  function img(p,c){return p.photo||('img/'+p.img+'.webp')}
   function minPrice(p){return p.custom?null:Math.min.apply(null,p.sizes.map(function(s){return s.price}))}
   function catMin(id){var v=PRODUCTS.filter(function(p){return p.cats.indexOf(id)>-1&&!p.custom}).map(minPrice);return v.length?Math.min.apply(null,v):null}
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -527,7 +533,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function card(p){
     var c=colorOf(p), on=wish.indexOf(p.id)>-1, mp=minPrice(p);
     var meta=p.custom?'Made to order':(p.sizes.length>1?p.sizes.length+' sizes, ':p.sizes[0].k+', ')+ALL.length+' shades';
-    return '<article class="card"><a class="pic" href="#p-'+p.id+'"><img src="'+img(p,c)+'" alt="'+esc((p.custom?'':COLORS[c].name+' ')+p.name)+'" loading="lazy" width="640" height="512"></a>'+
+    return '<article class="card"><a class="pic" href="#p-'+p.id+'"><img src="'+img(p,c)+'" alt="'+esc(p.name)+'" loading="lazy" width="640" height="512"></a>'+
       '<button class="heart" type="button" data-act="wish" data-id="'+p.id+'" aria-pressed="'+on+'" aria-label="Save '+esc(p.name)+'">'+ic('heart')+'</button>'+
       '<a class="name" href="#p-'+p.id+'">'+esc(p.name)+'</a>'+
       '<div class="meta">'+meta+'</div>'+
@@ -539,7 +545,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
     return '<section class="blk"><div class="wrap"><div class="head"><h2>Why Style Heaven</h2></div><div class="feats">'+
       [['feather','Soft satin','Smooth on your hair and skin, every single day.'],
        ['hearto','Gentle on hair','Less pulling, fewer tangles, no ponytail dents.'],
-       ['palette','20 shades','Neutral, Pastel and Dark &amp; Rich ranges to choose from.'],
+       ['palette','20 shades','Pick from Neutral, Pastel and Dark &amp; Rich shades.'],
        ['gift','Gift ready','Sets and custom boxes for every occasion.']].map(function(f){
         return '<div class="feat"><span class="c">'+ic(f[0])+'</span><b>'+f[1]+'</b><span>'+f[2]+'</span></div>'}).join('')+'</div></div></section>';
   }
@@ -566,8 +572,8 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<h1>Style Heaven</h1>'+
       '<p class="lead">Soft satin scrunchies, eye masks, pillow covers and bow clips, made to be gentle on your hair.</p>'+
       '<div class="cta"><a class="btn solid" href="#shop">Shop now</a><a class="btn line" href="#c-gifting-sets">Find a gift</a></div>'+
-      '<div class="shades opt" id="heroShades">'+picker(h,'hrange','hero','Pick your shade')+'</div></div>'+
-      '<div class="arch"><div class="frame"><img id="heroImg" src="img/hero-'+h+'.webp" alt="'+COLORS[h].name+' satin scrunchie" width="760" height="711"></div>'+
+      '<div class="avail"><p>Available in '+ALL.length+' shades</p>'+GROUPS.map(function(g){return '<div class="arow"><span>'+g.name+'</span><span class="adots" aria-hidden="true">'+g.cols.map(function(k){return '<i style="background:'+COLORS[k].hex+'" title="'+COLORS[k].name+'"></i>'}).join('')+'</span></div>'}).join('')+'</div></div>'+
+      '<div class="arch"><div class="frame"><img id="heroImg" src="img/hero.webp" alt="Ivory satin scrunchie" width="760" height="712"></div>'+
       '<a class="tag" href="#p-satin-scrunchie"><b>Satin Scrunchie</b>from <span class="num">₹20</span></a></div>'+
       '</div></section>'+
 
@@ -579,7 +585,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
 
       '<section class="blk" style="padding-top:16px"><div class="wrap"><div class="head"><h2>Bestsellers</h2><a href="#shop">Shop all</a></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'+
 
-      '<section class="band"><div class="wrap"><div class="pic"><img src="img/set3-sage.webp" alt="Sage Green satin pillow cover, eye mask and scrunchie" loading="lazy" width="640" height="512"></div>'+
+      '<section class="band"><div class="wrap"><div class="pic"><img src="img/set3.webp" alt="Satin pillow cover, eye mask and scrunchie" loading="lazy" width="640" height="512"></div>'+
         '<div><h2 class="h2">Sleep sets</h2><p class="lead">Matching satin pieces in one shade, for softer nights or an easy gift.</p>'+
         '<div class="sets">'+
           '<a class="set" href="#p-sleep-set-of-3"><b>Set of 3</b><span>Scrunchie, eye mask and pillow cover</span><span class="pr num">'+money(229)+'</span></a>'+
@@ -599,7 +605,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function viewProduct(p){
     var c=colorOf(p), s=p.custom?null:sizeOf(p), cg=cat(p.cats[0]);
     var also=PRODUCTS.filter(function(x){return x.id!==p.id&&!x.custom}).slice(0,4);
-    var strip=p.custom?'':'<div class="strip" id="strip">'+stripHtml(p,c)+'</div>';
+    var strip=p.custom?'':'<p class="pnote">Photo shows one of our shades. Your order comes in the shade you choose.</p>';
     var opts=p.custom?'':
       (p.sizes.length>1?'<div class="opt"><span class="l" id="sizeL">Size: <em id="sizeName">'+sizeLabel(p,s)+'</em></span><div class="sizeopts" role="group" aria-labelledby="sizeL">'+p.sizes.map(function(x){return '<button class="so" type="button" data-act="size" data-s="'+x.k+'" aria-pressed="'+(x.k===s.k)+'"><b>'+x.k+'</b><small class="num">'+(x.dim?x.dim:money(x.price))+'</small></button>'}).join('')+'</div></div>':'')+
       '<div class="opt" id="colOpt">'+picker(c,'range','color','Colour')+'</div>'+
@@ -608,7 +614,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
       '<div class="buy"><button class="btn solid" type="button" data-act="add" data-id="'+p.id+'">'+ic('bag')+' Add to cart</button><a class="btn line" id="buyWa" href="'+buyLink(p)+'" target="_blank" rel="noopener">'+ic('wa')+' Buy on WhatsApp</a></div><p class="note">Delivery charges and the final total are confirmed with you on WhatsApp before you pay.</p>';
     var tabs=[['desc','Description']].concat(p.guide?[['size','Size guide']]:[]).concat([['care','Care'],['ship','Delivery']]);
     if(!tabs.some(function(t){return t[0]===state.tab}))state.tab='desc';
-    return '<div class="wrap"><div class="pp"><div class="gal"><div class="main"><img id="mainImg" src="'+img(p,c)+'" alt="'+esc((p.custom?'':COLORS[c].name+' ')+p.name)+'" width="640" height="512"></div>'+strip+'</div>'+
+    return '<div class="wrap"><div class="pp"><div class="gal"><div class="main"><img id="mainImg" src="'+img(p,c)+'" alt="'+esc(p.name)+'" width="640" height="512"></div>'+strip+'</div>'+
       '<div class="info"><nav class="crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#shop">Shop</a><span>/</span><a href="#c-'+cg.id+'">'+cg.name+'</a></nav>'+
       '<h1>'+esc(p.name)+'</h1><div class="price num" id="price">'+(p.custom?'Price on request':money(s.price*state.qty))+(p.custom||state.qty===1?'':'<small>'+money(s.price)+' each</small>')+'</div>'+
       '<p class="lead">'+esc(p.lead)+'</p>'+opts+buy+'</div></div>'+
@@ -677,7 +683,6 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   function current(){var h=location.hash.slice(1);return h.indexOf('p-')===0?prod(h.slice(2)):null}
   function refreshProduct(p){
     var c=colorOf(p),s=sizeOf(p);
-    $('#mainImg').src=img(p,c); $('#mainImg').alt=COLORS[c].name+' '+p.name;
     if($('#sizeName'))$('#sizeName').textContent=sizeLabel(p,s);
     var fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#colOpt')?(fa.dataset.g?'[data-g="'+fa.dataset.g+'"]':'[data-c="'+c+'"]'):null;
     $('#colOpt').innerHTML=picker(c,'range','color','Colour');
@@ -751,17 +756,7 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-act]');if(!a)return;
     var act=a.dataset.act,p;
-    if(act==='hero'||act==='hrange'){
-      var c=act==='hero'?a.dataset.c:(a.dataset.g==='pastel'?'sage':grp(a.dataset.g).cols[0]);
-      if(act==='hrange'&&groupOf(state.hero).id===a.dataset.g)return;
-      if(c===state.hero)return;state.hero=c;state.color['satin-scrunchie']=c;
-      var kf=act==='hero'?'[data-c="'+c+'"]':'[data-g="'+a.dataset.g+'"]';
-      $('#heroShades').innerHTML=picker(c,'hrange','hero','Pick your shade');
-      var nf=$('#heroShades '+kf);if(nf)nf.focus();
-      var im=$('#heroImg'),nx=new Image();nx.src='img/hero-'+c+'.webp';
-      im.classList.add('out');setTimeout(function(){im.src=nx.src;im.alt=COLORS[c].name+' satin scrunchie';im.classList.remove('out')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
-    }
-    else if(act==='range'){p=current();var g=grp(a.dataset.g);if(groupOf(colorOf(p)).id===g.id)return;state.color[p.id]=g.id==='pastel'?'sage':g.cols[0];refreshProduct(p)}
+    if(act==='range'){p=current();var g=grp(a.dataset.g);if(groupOf(colorOf(p)).id===g.id)return;state.color[p.id]=g.id==='pastel'?'sage':g.cols[0];refreshProduct(p)}
     else if(act==='wish'){var id=a.dataset.id,i=wish.indexOf(id);if(i>-1)wish.splice(i,1);else wish.push(id);store('sh2-wish',wish);a.setAttribute('aria-pressed',i<0);toast(i<0?'Saved to your wishlist':'Removed from your wishlist')}
     else if(act==='color'){p=current();state.color[p.id]=a.dataset.c;refreshProduct(p)}
     else if(act==='size'){p=current();state.size[p.id]=a.dataset.s;refreshProduct(p)}

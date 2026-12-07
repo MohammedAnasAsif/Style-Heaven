@@ -30,7 +30,7 @@ Every product comes in 20 shades, grouped into three colour ranges. Customers pi
 
 ## Editing the site
 
-Everything lives in `index.html`, with product photos in `img/` (named `product-colour.webp`). Near the top of the `<script>` block:
+Everything lives in `index.html`, with one photo per product in `img/` (for example `scr.webp`, `mask.webp`). Photos are shown as taken; the shade a customer picks goes into the order. Near the top of the `<script>` block:
 
 - `WA`: the WhatsApp number orders go to
 - `COLORS`: shade names and swatch colours
