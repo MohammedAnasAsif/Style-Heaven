@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600&display=swap">
 <style>
 /* Sage & Blush. Ivory 60 / Sage Mist 25 / Deep Olive 10 / Blush 5.
-   Layout: logo-left header, shade-picker hero with a cut-out product photo, collections index, sets band, pillow size guide, community, olive footer. */
+   Layout: logo-left header, looping product banner, collections index, sets band, pillow size guide, community, olive footer. */
 :root{
   color-scheme:light;
   --ivory:#FBF8F2;
@@ -51,6 +51,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .promo{background:var(--sage);font-size:14px;text-align:center}
 .promo .wrap{padding-block:7px;display:flex;justify-content:center;gap:8px;align-items:center}
 .promo .ic{width:16px;height:16px;color:var(--olive)}
+.promo span{text-wrap:balance}
+@media (max-width:520px){.promo{font-size:13px}.promo .ic{display:none}}
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--ivory) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:28px;min-height:78px}
 .logo{display:flex;align-items:center;gap:12px;flex:none}
@@ -67,7 +69,7 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .badge{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--blush);color:var(--olive);font:600 11px/19px var(--f-body);text-align:center}
 .menubtn{display:none}
 .mnav{border-top:1px solid var(--line);background:var(--ivory)}
-.mnav .wrap{display:grid;padding-block:6px 14px}
+header.site .mnav .wrap{display:grid;gap:0;min-height:0;padding-block:6px 14px}
 .mnav a{padding:12px 0;border-bottom:1px solid var(--line)}
 .mnav a.sub{padding-left:16px;color:var(--olive-2);font-size:15px}
 @media (max-width:920px){nav.main{display:none}.menubtn{display:grid}header.site .wrap{gap:6px;min-height:68px}.logo{margin-right:auto}.logo b{font-size:20px}.logo small{display:none}.icons .ig{display:none}}
@@ -83,11 +85,20 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .btn.small{min-height:40px;padding:0 18px;font-size:14.5px}
 .btn.wa{background:var(--wa);color:#fff}
 
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:56px 64px}
-.hero h1{font-size:clamp(58px,8vw,104px);line-height:.92;letter-spacing:-.01em;font-weight:600}
-.hero .lead{margin-top:22px;font-size:18.5px;max-width:34ch;line-height:1.6}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* product banner */
+.banner{background:var(--sage);border-bottom:1px solid var(--line);overflow:hidden;padding-block:26px 30px}
+.marq{display:flex;width:max-content;animation:marq 48s linear infinite;will-change:transform}
+.banner:hover .marq,.banner:focus-within .marq,.banner.hold .marq{animation-play-state:paused}
+.mset{display:flex;gap:18px;padding-right:18px;flex:none}
+.bt{display:block;width:250px;flex:none;color:inherit}
+.bt .pic{display:block;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--white)}
+.bt .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.bt:hover .pic img{transform:scale(1.04)}
+.bt b{display:block;margin-top:12px;font:600 21px/1.15 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt span{display:block;margin-top:3px;font-size:14.5px;color:var(--olive-2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (max-width:620px){.banner{padding-block:18px 22px}.bt{width:196px}.mset{gap:12px;padding-right:12px}.bt .pic{border-radius:16px}.bt b{font-size:18px;margin-top:10px}.bt span{font-size:13.5px}.marq{animation-duration:40s}}
+@media (prefers-reduced-motion: reduce){.banner{overflow-x:auto}.marq{animation:none}.mset[aria-hidden="true"]{display:none}}
 .shades{margin-top:38px}
 .shades p{font-size:15px;color:var(--olive-2)}
 .shades p b{color:var(--olive);font-weight:600}
@@ -104,18 +115,6 @@ nav.main a[aria-current="page"]{border-color:var(--blush);font-weight:600}
 .shade i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .shade:hover{transform:translateY(-2px)}
 .shade[aria-pressed="true"]{box-shadow:0 0 0 1.5px var(--olive)}
-.arch{position:relative;justify-self:center;width:min(100%,540px)}
-.arch .frame{position:relative;aspect-ratio:760/712}
-.arch .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(63,74,59,.14));transition:opacity .45s ease}
-.arch .frame img.out{opacity:0}
-.arch .tag{position:absolute;left:0;bottom:2%;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.35}
-.arch .tag b{display:block;font:600 22px/1 var(--f-head)}
-.avail{margin-top:36px;display:grid;gap:8px;max-width:420px}
-.avail p{font-size:15px;color:var(--olive-2);margin-bottom:4px}
-.arow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:14.5px}
-.adots{display:flex;flex-wrap:wrap;gap:5px}
-.adots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:32px 48px}.arch{width:min(92%,440px)}}
 
 /* section heads */
 section.blk{padding-block:64px}
@@ -563,20 +562,24 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
     }).join('')+'</div>';
   }
 
+  /* looping banner of every product; the second copy makes the loop seamless */
+  function bannerHtml(){
+    function tiles(clone){
+      return '<div class="mset"'+(clone?' aria-hidden="true"':'')+'>'+PRODUCTS.map(function(p){
+        var mp=minPrice(p);
+        return '<a class="bt" href="#p-'+p.id+'"'+(clone?' tabindex="-1"':'')+'><span class="pic"><img src="'+img(p,'sage')+'" alt="'+(clone?'':esc(p.name))+'" width="500" height="500"'+(clone?' loading="lazy"':'')+'></span>'+
+          '<b>'+esc(p.name.replace(/ \(.*\)/,''))+'</b><span class="num">'+(p.custom?'Made to order':(p.sizes.length>1?'From ':p.sizes[0].k+' · ')+money(mp))+'</span></a>';
+      }).join('')+'</div>';
+    }
+    return '<section class="banner" aria-label="Everything we sell"><div class="marq">'+tiles(false)+tiles(true)+'</div></section>';
+  }
+
   /* ===== views ===== */
   function viewHome(){
     var best=PRODUCTS.filter(function(p){return p.best});
-    var h=state.hero;
-    return '<section class="hero"><div class="wrap"><div>'+
-      '<h1>Style Heaven</h1>'+
-      '<p class="lead">Soft satin scrunchies, eye masks, pillow covers and bow clips, made to be gentle on your hair.</p>'+
-      '<div class="cta"><a class="btn solid" href="#shop">Shop now</a><a class="btn line" href="#c-gifting-sets">Find a gift</a></div>'+
-      '<div class="avail"><p>Available in '+ALL.length+' shades</p>'+GROUPS.map(function(g){return '<div class="arow"><span>'+g.name+'</span><span class="adots" aria-hidden="true">'+g.cols.map(function(k){return '<i style="background:'+COLORS[k].hex+'" title="'+COLORS[k].name+'"></i>'}).join('')+'</span></div>'}).join('')+'</div></div>'+
-      '<div class="arch"><div class="frame"><img id="heroImg" src="img/hero.webp" alt="Ivory satin scrunchie" width="760" height="712"></div>'+
-      '<a class="tag" href="#p-satin-scrunchie"><b>Satin Scrunchie</b>from <span class="num">₹20</span></a></div>'+
-      '</div></section>'+
+    return '<h1 class="sr">Style Heaven, satin hair and sleep accessories</h1>'+bannerHtml()+
 
-      '<section class="blk" style="padding-top:24px"><div class="wrap coll">'+
+      '<section class="blk" style="padding-top:48px"><div class="wrap coll">'+
         '<div class="intro"><h2 class="h2">Our collections</h2><p>Everything we make in soft satin, in one place.</p><a class="btn solid small" href="#shop">See everything</a></div>'+
         '<div class="pic"><img src="img/collections.webp" alt="Gift box tied with a satin ribbon" loading="lazy" width="640" height="560"></div>'+
         '<ul class="clist">'+CATS.map(function(c){var m=catMin(c.id);return '<li><a href="#c-'+c.id+'"><b>'+c.name+'</b><span class="num">'+(c.id==='gifting-sets'?'Sets and custom boxes':'From '+money(m))+'</span>'+ic('right')+'</a></li>'}).join('')+'</ul>'+
@@ -770,6 +773,10 @@ details.faq p{margin-top:8px;color:var(--olive-2)}
   });
   $('#mnavList').innerHTML='<a href="#home">Home</a><a href="#shop">Shop all</a>'+CATS.map(function(c){return '<a class="sub" href="#c-'+c.id+'">'+c.name+'</a>'}).join('')+'<a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://www.instagram.com/style_.heaven_/" target="_blank" rel="noopener">Instagram</a>';
   $('#footShop').innerHTML=CATS.map(function(c){return '<li><a href="#c-'+c.id+'">'+c.name+'</a></li>'}).join('');
+  /* pause the banner while a finger is on it */
+  var holdT;
+  document.addEventListener('touchstart',function(e){var b=e.target.closest&&e.target.closest('.banner');if(b){clearTimeout(holdT);b.classList.add('hold')}},{passive:true});
+  document.addEventListener('touchend',function(){var b=$('.banner');if(b){clearTimeout(holdT);holdT=setTimeout(function(){b.classList.remove('hold')},1800)}},{passive:true});
   $('#menuBtn').addEventListener('click',function(){var m=$('#mnav');m.hidden=!m.hidden;this.setAttribute('aria-expanded',!m.hidden)});
   $('#bagBtn').addEventListener('click',function(){open($('#drawer'),$('#closeCart'))});
   $('#closeCart').addEventListener('click',function(){close($('#drawer'))});

@@ -48,3 +48,7 @@ Colours: Ivory `#FBF8F2` (60%), Sage Mist `#DDE6D7` (25%), Deep Olive `#3F4A3B` 
 - Email: styleheaven0807@gmail.com
 - Phone / WhatsApp: +91 80562 21231
 - Instagram: [@style_.heaven_](https://www.instagram.com/style_.heaven_/)
+
+## Home page banner
+
+The strip under the header loops through every product in `PRODUCTS` automatically (see `bannerHtml()` in `index.html`). Add or remove a product in `PRODUCTS` and the banner updates. It pauses on hover, focus and touch, and becomes a normal swipeable row for people who prefer reduced motion.
